@@ -7,7 +7,7 @@ import { ProjectsGrid } from "@/app/components/ProjectsGrid";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Projects by Isaac Velez – AI, robotics, machine learning, and LLM portfolio. Stock market prediction, AI fact-checking, and applied research.",
+    "Projects by Isaac Velez – AI, robotics, machine learning, and LLM portfolio. A bipedal robot that learned to walk with reinforcement learning, private synthetic data, AI fact-checking, and applied research.",
   alternates: { canonical: "/projects" },
   openGraph: {
     type: "website",
@@ -33,7 +33,7 @@ export default function Projects() {
               My Projects
             </h1>
             <p className="text-lg text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">
-              Data science, machine learning, and AI projects built across my studies and internships
+              Robotics, machine learning, and AI projects built across my studies, research and internships
             </p>
           </AnimateIn>
         </div>

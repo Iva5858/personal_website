@@ -97,7 +97,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
                   alt={project.title}
                   fill
                   className={`transition-transform duration-500 group-hover:scale-105 ${
-                    project.id === 4 || project.id === 5 || project.id === 7 || project.id === 8 ? 'object-contain p-4' : 'object-cover'
+                    [4, 5, 7, 8, 10, 11].includes(project.id) ? 'object-contain p-4' : 'object-cover'
                   }`}
                   sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                 />

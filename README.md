@@ -26,12 +26,17 @@ All project metadata lives in `app/projects/data.ts` and is the single source of
 
 | # | Project | Category | Status |
 |---|---------|----------|--------|
-| 8 | Vera | AI / LLM Applications | Active |
+| 9 | Juan: Sim-to-Real RL Walking for a Bipedal Robot | Robotics & Reinforcement Learning | Active |
+| 10 | Privacy-Preserving Data Imputation (Confidential) | Deep Learning | Active |
+| 11 | Robotic Knolling (Creative Machines Lab) | Robotics Research | Active |
+| 12 | Rocket Flight Computer (Columbia Space Initiative) | Embedded & State Estimation | Active |
+| 13 | Personal RAG Knowledge Base | AI / LLM Applications | Completed |
+| 8 | Vera | AI / LLM Applications | Completed |
 | 7 | LLM-Assisted Creative Curation (research) | Research | Active |
 | 6 | Stock Market Prediction & Evaluation Framework | Machine Learning | Completed |
-| 5 | Project NoCap – AI Fact-Checking for Instagram | LLMs & Prompt Engineering | Ongoing |
+| 5 | Project NoCap – AI Fact-Checking for Instagram | LLMs & Prompt Engineering | Completed |
 | 4 | Diabetes ML Analysis – BRFSS (University of London) | Machine Learning | Completed |
-| 1 | Information-Theoretic Wordle Solver | Algorithms & Optimization | Ongoing |
+| 1 | Provably Optimal Wordle Solver | Algorithms & Optimization | Completed |
 | 2 | Handwritten Digit Recognition from Scratch (MNIST) | Machine Learning | Completed |
 | 3 | MCMC & Flight Data Analysis (University of London) | Statistical Computing | Completed |
 
@@ -132,12 +137,12 @@ All project data is centralised in `app/projects/data.ts`. Add an entry to the `
 
 ```ts
 {
-  id: 9,                             // unique, used for routing (/projects/9)
+  id: 14,                            // unique, used for routing (/projects/14)
   title: 'My Project',
   description: 'Short description shown on the card.',
   technologies: ['Python', 'NumPy'],
   category: 'Machine Learning',
-  image: '/images/projects/project9/cover.jpg',  // keep the folder number in sync with id
+  image: '/images/projects/project14/cover.jpg',  // keep the folder number in sync with id
   timeframe: 'January 2027 - Present',
   current: true,                     // optional — shows pulsing "Active" badge
   interactive: false,

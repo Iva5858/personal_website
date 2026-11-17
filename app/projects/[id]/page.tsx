@@ -89,6 +89,28 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
 
             {/* Main — 2/3 */}
             <div className="md:col-span-2 space-y-8">
+              {project.video && (
+                <AnimateIn>
+                  <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
+                    {project.video.endsWith('.gif') ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={project.video} alt={`${project.title} demo`} className="w-full h-auto" />
+                    ) : (
+                      <video
+                        src={project.video}
+                        className="w-full h-auto"
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        controls
+                        aria-label={`${project.title} demo video`}
+                      />
+                    )}
+                  </div>
+                </AnimateIn>
+              )}
+
               <AnimateIn delay={0.05}>
                 <h2 className="text-lg font-bold mb-3 text-slate-900 dark:text-slate-100">About This Project</h2>
                 <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{project.description}</p>

@@ -12,33 +12,164 @@ export interface Project {
   externalLink?: string; // external URL (GitHub, external website, etc.) - doesn't mark as interactive
   githubUrl?: string; // GitHub repository URL
   details?: string; // Detailed information displayed in the Project Details section
+  video?: string; // path under /public to a short clip (mp4/webm) or GIF shown at the top of the detail page
 }
 
 export const projects: Project[] = [
   {
+    id: 9,
+    title: 'Juan: Sim-to-Real RL Walking for a Bipedal Robot',
+    description:
+      'A 43 cm, 8-servo bipedal robot that I designed in Onshape and built from scratch as a solo project in Columbia\'s Robotics Studio. Its walking policy is trained with PPO in MuJoCo and runs on the robot\'s Raspberry Pi 4: the real robot walks at about 0.2 m/s, turns and recovers from shoves. Camera perception and person following are tested in simulation and on a laptop.',
+    technologies: ['Python', 'PyTorch', 'Stable-Baselines3', 'PPO', 'MuJoCo', 'Reinforcement Learning', 'NumPy', 'Raspberry Pi', 'Onshape', 'OpenCV', 'Computer Vision'],
+    category: 'Robotics & Reinforcement Learning',
+    timeframe: 'August 2026 - Present',
+    current: true,
+    interactive: false,
+    githubUrl: 'https://github.com/Iva5858/juan_learns_to_walk',
+    image: '/images/projects/project9/juan_cover.jpg',
+    video: '/images/projects/project9/juan_walking.mp4',
+    details: `Juan is a bipedal robot I designed, built and taught to walk on my own, as my project for Columbia's Robotics Studio.
+
+The robot
+- 43 cm tall, with 8 servos (4 joints per leg), designed in Onshape and built from scratch.
+- A Raspberry Pi 4 runs the walking policy on board at 50 Hz, using NumPy only.
+
+Training
+- PPO (Stable-Baselines3, PyTorch) in the MuJoCo simulator: 3.3 billion simulated steps, about 2 years of simulated time, across 194 training runs on one laptop CPU.
+- An asymmetric actor-critic that is mirror-symmetric, so the left and right legs learn the same gait.
+- A 4-stage curriculum and domain randomization, so the policy copes with a robot that differs from the simulated one.
+- Training was warm-started from a simpler biped when training from scratch stalled.
+
+Closing the gap between simulator and robot
+The simulated servos did not behave like the real ones, so I fitted the servo model to logs recorded on the real robot. Replaying those logs in the simulator, the joint error fell from 7.2° to 4.7° RMS.
+
+Results
+- On the real robot: walks at about 0.2 m/s, turns and recovers from shoves.
+- In the simulator, across 72 randomized robots: falls in 1.4% of walking runs, and in 15% of runs with random shoves.
+
+Camera perception and person following (tested in simulation and on a laptop, not yet on the robot)
+- Perception with OpenCV: YuNet for faces, MobileFaceNet for facial expressions, NanoDet-Plus for people.
+- Person following: the best of 13 policies kept the person in view 98% of the time, against 91%.
+
+The code, the robot's parts list and the training notes are in the GitHub repository.`,
+  },
+  {
+    id: 10,
+    title: 'Privacy-Preserving Data Imputation (Confidential)',
+    description:
+      'A team project for Deep Learning for OR & FE at Columbia, advised by Prof. Ali Hirsa, with the European Investment Bank and the European Central Bank. The goal is deep-learning imputation whose synthetic data trains models with little accuracy loss while meeting EU and global data-protection rules. My part: re-implementing DP-TabSyn with three differentially private training variants.',
+    technologies: ['Python', 'PyTorch', 'Diffusion Models', 'Transformer VAE', 'Differential Privacy', 'DP-SGD', 'Opacus', 'FastDP'],
+    category: 'Deep Learning',
+    image: '/images/projects/project10/columbia_logo.webp',
+    timeframe: 'August 2026 - Present',
+    current: true,
+    interactive: false,
+    details: `This project is confidential, so the results cannot be shared here.
+
+Team goal
+Deep-learning data imputation whose synthetic data can train models with little loss of accuracy, while meeting EU and global data-protection rules. Team of 4, advised by Prof. Ali Hirsa (Columbia, Deep Learning for OR & FE), with the European Investment Bank and the European Central Bank.
+
+My part
+- Re-implemented DP-TabSyn, a transformer VAE followed by latent diffusion.
+- Built three differentially private training variants: FastDP, Opacus and manual DP-SGD.
+- Compared the three on speed, memory and accuracy.
+
+Data
+The public UCI credit-default dataset (30,000 records).`,
+  },
+  {
+    id: 11,
+    title: 'Robotic Knolling (Creative Machines Lab)',
+    description:
+      'An independent project in Prof. Hod Lipson\'s Creative Machines Lab at Columbia, at an early stage: a robot that sorts a cluttered pile of LEGO bricks by color, shape and size, using fine-tuned open-source LLMs.',
+    technologies: ['Robotics', 'LLM Fine-Tuning', 'Open-Source LLMs', 'Python'],
+    category: 'Robotics Research',
+    image: '/images/projects/project11/cml_logo.png',
+    timeframe: 'November 2026 - Present',
+    current: true,
+    interactive: false,
+  },
+  {
+    id: 12,
+    title: 'Rocket Flight Computer (Columbia Space Initiative)',
+    description:
+      'Flight computer firmware for the Columbia Space Initiative\'s Rockets Mission, on the Electronics subteam: a C++ extended Kalman filter that fuses IMU and GPS data to track the rocket through supersonic flight.',
+    technologies: ['C++', 'Extended Kalman Filter', 'Sensor Fusion', 'IMU', 'GPS', 'Embedded Systems'],
+    category: 'Embedded & State Estimation',
+    image: '/images/projects/project12/rocket.webp',
+    timeframe: 'August 2026 - Present',
+    current: true,
+    interactive: false,
+  },
+  {
+    id: 13,
+    title: 'Personal RAG Knowledge Base',
+    description:
+      'A solo project: a Telegram bot, running on Fly.io in Docker, that turns the Instagram posts and Reels I save into a searchable archive. It transcribes Reels with Whisper, describes images with a vision LLM, extracts structured notes with gpt-4o-mini, stores them in ChromaDB for semantic search, and writes them to an Obsidian vault synced through Git.',
+    technologies: ['Python', 'RAG', 'ChromaDB', 'OpenAI API', 'Whisper', 'Vision LLM', 'Telegram Bot', 'Docker', 'Fly.io', 'Obsidian', 'Git'],
+    category: 'AI / LLM Applications',
+    image: '/images/projects/project13/library.webp',
+    timeframe: 'May 2026',
+    interactive: false,
+    githubUrl: 'https://github.com/Iva5858/rag-knowledge-base',
+    details: `I save a lot of Instagram posts and Reels and then never find them again. This bot turns them into an archive I can search by meaning.
+
+How it works
+- I send an Instagram link to the Telegram bot, which runs around the clock on Fly.io in a Docker container.
+- Reels are transcribed with Whisper; images and carousels are described by a vision LLM.
+- gpt-4o-mini turns the caption and that description into a structured note: title, concept, key takeaway, content type and tags.
+- The note is embedded and stored in ChromaDB for semantic search.
+- The same note is written as Markdown to an Obsidian vault, committed and pushed with Git, so it appears in Obsidian on my laptop within minutes.
+
+Design decisions
+- The embedding uses the extracted summary (title, concept, key takeaway, tags) rather than the raw caption, because captions are full of hashtags and emojis.
+- Reels go through Whisper rather than a vision model, because most of their information is in the audio.
+- Each post is classified by content type (tutorial, project showcase, career advice and so on), so retrieval also works for posts that are not step-by-step tutorials.
+- The bot warns when a link was already saved, and tags are normalised so Obsidian does not create duplicates.`,
+  },
+  {
     id: 8,
     title: 'Vera',
     description:
-      'Volunteer contributing AI engineer on Vera, a free AI-powered fact-checking service accessible by phone and WhatsApp, built by the NGO LaReponse.Tech.',
-    technologies: ['Python', 'LLMs', 'Machine Learning', 'Prompt Engineering', 'API Development'],
+      'AI Engineer Intern at Vera, a free AI-powered fact-checking service built by the NGO LaReponse.Tech. I co-built Vera\'s Instagram product (tagging, posting and messaging): tagging @askvera_org in a comment triggers a RAG pipeline over 500+ fact-checking sources that returns a cited reply in under 40 seconds.',
+    technologies: ['Python', 'RAG', 'LLMs', 'GCP Cloud Run', 'Instagram API', 'API Development'],
     category: 'AI / LLM Applications',
     image: '/images/projects/project8/vera_logo.png',
-    timeframe: 'June 2026 - Present',
-    current: true,
+    timeframe: 'June 2026 - September 2026',
     interactive: false,
     externalLink: 'https://askvera.org',
+    details: `Role: AI Engineer Intern, June 2026 - September 2026. The internship has ended.
+
+About Vera
+Vera is a free AI-powered fact-checking service built by the NGO LaReponse.Tech. It has 750,000+ user interactions in 15+ countries and is built by a 30-person team.
+
+What I did
+- Co-built Vera's Instagram product: tagging, posting and messaging.
+- Tagging @askvera_org in a comment on Instagram triggers a RAG pipeline over 500+ fact-checking sources, which returns a cited reply in under 40 seconds.
+- Meta API webhooks route Instagram events to Vera's Python services on GCP Cloud Run.
+- Every change passed a senior engineer's review and its own per-branch test deployment before it was merged.
+
+How I got there
+The role came out of Project NoCap, my earlier Instagram fact-checking project: the head of Vera invited me to build Vera's Instagram product.`,
   },
   {
     id: 7,
     title: 'LLM-Assisted Creative Curation (research)',
     description:
-      'Research assistant on a preregistered study testing whether LLM judges can recover human judgments of creative originality, and whether they can serve as a low-burden verifier for human curation of creative ideas.',
-    technologies: [],
+      'Research assistant and co-author on a preregistered study testing whether LLM judges can recover human judgments of creative originality, and whether they can serve as a low-burden verifier for human curation of creative ideas. I built the pipeline that generated all of the study\'s hosted-API LLM judge ratings.',
+    technologies: ['Python', 'LLM APIs', 'Open-Source LLMs', 'LLM-as-Judge Evaluation', 'Spearman Correlation', 'Statistical Analysis'],
     category: 'Research',
     image: '/images/projects/project7/Forward_College_logo.png',
     timeframe: 'June 2026 - Present',
     current: true,
     interactive: false,
+    details: `My contribution
+- Built the pipeline that generated all of the hosted-API LLM judge ratings used in the study.
+- Analyzed Spearman correlations between LLM ratings and human ratings, for both hosted and open models.
+
+Status
+Co-author; the manuscript is in preparation.`,
   },
   {
     id: 6,
@@ -91,14 +222,16 @@ So far, under expanding-window walk-forward out-of-sample evaluation with realis
     id: 5,
     title: 'Project NoCap: AI-Powered Fact-Checking for Instagram',
     description:
-      'An AI-powered fact-checking assistant for Instagram that helps users quickly assess the credibility of posts and reels. By forwarding content to the @project_nocap account, users receive an automated analysis that highlights potential misinformation, bias, and links to more reliable sources, making it easier to navigate the information overload on social media.',
-    technologies: ['Python', 'LLMs', 'Prompt Engineering', 'CrewAI', 'API Development'],
+      'An AI-powered fact-checking assistant for Instagram, which I built as technical co-founder, that helped users quickly assess the credibility of posts and reels. By forwarding content to the @project_nocap account, users received an automated analysis that highlighted potential misinformation, bias, and links to more reliable sources. The project has ended; it led to my role at Vera, whose head invited me to build Vera\'s Instagram product.',
+    technologies: ['Python', 'LLMs', 'Multi-Agent Systems', 'CrewAI', 'Prompt Engineering', 'API Development'],
     category: 'LLMs & Prompt Engineering',
     image: '/images/projects/project5/nocap_logo.png',
-    timeframe: 'September 2024 - Present',
+    timeframe: 'September 2024 - June 2025',
     interactive: false,
     externalLink: 'https://projectnocap.org', // public landing page
-    details: `Project NoCap is an AI-powered fact-checking tool designed to help Instagram users verify the accuracy of posts and reels by leveraging large language models and carefully engineered prompts. The core idea is to make fact-checking as easy as sharing a post: users simply forward content to the @project_nocap account on Instagram, and in return they receive a structured, plain-language assessment of how trustworthy that content appears to be, along with additional context and sources.
+    details: `Role: technical co-founder, September 2024 - June 2025. The project has ended.
+
+Project NoCap was an AI-powered fact-checking tool designed to help Instagram users verify the accuracy of posts and reels by leveraging large language models and carefully engineered prompts. The core idea is to make fact-checking as easy as sharing a post: users simply forward content to the @project_nocap account on Instagram, and in return they receive a structured, plain-language assessment of how trustworthy that content appears to be, along with additional context and sources.
 
 Problem & Motivation
 Misinformation spreads rapidly on social media, and studies show that false political content can be significantly more likely to be shared than true information. Many people struggle to judge whether what they see online is reliable. Project NoCap aims to lower the barrier to fact-checking by meeting users where they are, inside Instagram, and providing an on-demand credibility check that fits naturally into existing sharing workflows.
@@ -113,18 +246,16 @@ How It Works (High Level)
   3. Suggests more trustworthy sources or neutral summaries
   4. Explains the reasoning in accessible, non-technical language
 
-From a technical perspective, the project combines modern LLM capabilities with prompt engineering patterns tailored for fact-checking: separating claim extraction, evidence gathering, reasoning, and explanation into distinct stages, and enforcing transparency in the model's chain of thought in a user-friendly way (without exposing raw prompts to end users). The backend is implemented as a lightweight API service that can scale as usage grows.
+From a technical perspective, the project is a multi-agent LLM pipeline built with CrewAI, with prompt engineering patterns tailored for fact-checking: claim extraction, evidence gathering, reasoning, and explanation are separate stages, and enforcing transparency in the model's chain of thought in a user-friendly way (without exposing raw prompts to end users). The backend is implemented as a lightweight API service that can scale as usage grows.
 
-Future Directions
-We plan to implement Retrieval-Augmented Generation (RAG) and Model Context Protocol (MCP) to significantly improve the system's accuracy and efficiency. RAG will enable the system to retrieve relevant, up-to-date information from trusted knowledge bases before generating fact-checking responses, which should reduce hallucinations and improve the quality of evidence cited. MCP will help optimize the process time by streamlining how the model accesses and processes contextual information, making the fact-checking pipeline faster and more cost-effective.
-
-The project is currently progressing at a slower pace compared to last academic year due to time constraints, as team members balance university work and other commitments. However, we remain committed to advancing the project as best as we can.
+Outcome
+Project NoCap ended in June 2025. It later led to my AI Engineer Intern role at Vera: the head of Vera invited me to build Vera's Instagram product, where the fact-checking pipeline uses retrieval-augmented generation (RAG) over 500+ fact-checking sources.
 `,
   },
   {
     id: 4,
     title: 'Machine Learning Analysis of Diabetes-Related Health Outcomes (University of London Coursework)',
-    description: 'A machine learning coursework project for ST3189 (Machine Learning) at the University of London, applying unsupervised learning, classification, and regression to the 2024 CDC Behavioral Risk Factor Surveillance System (BRFSS) - a telephone survey of 457,670 US adults. PCA and K-means clustering reveal interpretable health dimensions and identify a high-risk subgroup with 55% diabetic prevalence. Seven classifiers achieve AUC scores of 0.75-0.81 for predicting diabetes status without clinical tests, and gradient boosting predicts physical health burden among confirmed diabetics with R-squared = 0.45.',
+    description: 'A machine learning coursework project for ST3189 (Machine Learning) at the University of London, applying unsupervised learning, classification, and regression to the 2024 CDC Behavioral Risk Factor Surveillance System (BRFSS) - a telephone survey of 457,670 US adults. PCA and K-means clustering reveal interpretable health dimensions and identify a high-risk subgroup with 55% diabetic prevalence. Seven classifiers, trained under a 5.9:1 class imbalance, achieve AUC up to 0.815 for predicting diabetes status without clinical tests, with 78.7% sensitivity vs 38-52% in a published benchmark, and gradient boosting predicts physical health burden among confirmed diabetics with R-squared = 0.45.',
     technologies: ['R', 'PCA', 'K-Means Clustering', 'Logistic Regression', 'Random Forest', 'Gradient Boosting', 'SVM', 'LDA and QDA', 'Lasso, Ridge, Elastic Net', 'Neural Network', 'ROSE', 'ggplot2', 'Statistical Analysis'],
     category: 'Machine Learning',
     image: '/images/projects/project4/ML_coursework.jpg',
@@ -188,35 +319,31 @@ The complete BRFSS dataset and documentation can be accessed through the CDC lin
   },
   {
     id: 1,
-    title: 'Grandma vs. Data Scientist Student: Information-Theoretic Wordle Solver',
-    description: 'This project is an intelligent Wordle solver that uses information theory and optimization algorithms to play the New York Times Wordle game with high accuracy and efficiency. It models each guess as an information-gathering step, selecting words that maximize expected information gain and minimize the number of guesses needed to find the correct answer. I originally built it to compete playfully with my grandmother, a retired English professor and lifelong word-game enthusiast, and it has become a fun way for us to connect, compare strategies, and talk about language from two very different perspectives: hers as a human expert in words and mine as a data science student building algorithms.',
-    technologies: ['Python', 'NumPy', 'Selenium', 'Scheduling', 'Pandas', 'Information Theory', 'Optimization'],
+    title: 'Provably Optimal Wordle Solver',
+    description: 'A Wordle solver in two versions, and a bot that plays the New York Times daily puzzle with it. Version 1 picked the guess with the highest expected information gain and solved about 98% of games, but was not provably optimal. Version 2 runs a branch-and-bound search over the whole decision tree: it solves the 2,315 original answers in 7,920 guesses (3.4212 on average), the proven minimum, and is tied for first of 942 entries on the Wordle bot leaderboard. I originally built it to compete playfully with my grandmother, a retired English professor and lifelong word-game enthusiast.',
+    technologies: ['Python', 'NumPy', 'Branch and Bound', 'Dynamic Programming', 'Information Theory', 'Selenium', 'Optimization'],
     category: 'Algorithms & Optimization',
     image: '/images/projects/project1/wordle_image.jpg',
-    timeframe: 'April 2025 - Present',
+    timeframe: 'April 2025 - October 2026',
     interactive: false,
     githubUrl: 'https://github.com/Iva5858/wordle_optimizer',
-    details: `The core of the system is a data-driven optimization engine that treats Wordle as a sequential decision-making problem under uncertainty.
+    details: `I built this solver to compete playfully with my grandmother, a retired English professor and lifelong word-game enthusiast. It has had two versions.
 
-    The model:
-- Uses Shannon entropy to score each possible guess based on how much information it is expected to reveal about the hidden word.
-- Maintains and updates a candidate set of valid answers after every guess by matching the observed color pattern (green, yellow, gray) against all remaining words.
-- Combines multiple signals, including entropy, pattern consistency, letter-position frequencies, and a minimax-style worst-case score, into a single weighted score for each candidate guess.
+Version 1: maximize information (2025)
+- Scored each guess by its expected information gain (Shannon entropy), combined with letter-position frequencies and a worst-case score in a hand-tuned weighting.
+- Tested on 1,355 historical answers: 98.3% of games solved, 3.57 guesses on average.
+- It was greedy: it chose the best next guess without looking further ahead, so it was not provably optimal, and it lost on words such as "uvula", "kazoo" and "snafu".
 
-To validate the approach, the optimizer was tested against 1,355 historical Wordle answers. It achieved a 98.3% win rate with an average of 3.57 guesses per solved game, and solved 84% of games in 3–4 guesses. The remaining difficult cases tend to be words with rare letter patterns or high ambiguity across multiple candidates.
+Version 2: search the whole decision tree (October 2026)
+- A strategy is a decision tree: a guess, then for every color pattern, the next guess. Version 2 searches for the tree with the fewest total guesses.
+- The search is a depth-first branch-and-bound over an AND-OR tree, with results memoized per set of remaining answers, an admissible lower bound to prune guesses that cannot win, and the subtrees under the opening word solved in parallel.
+- Result on the 2,315 original answers: 7,920 guesses in total, 3.4212 on average, never more than 5, opening with SALET.
+- 7,920 is the proven minimum for these word lists (Bertsimas & Paskov, "An Exact Solution to Wordle", Operations Research 2025), so the tree is optimal.
+- On the Wordle bot leaderboard, it is tied for first place: none of the 942 entries is lower.
+- The tree is built in about 7 seconds on an 18-core laptop, and the tests compare the search against brute force on small word sets.
 
-Beyond the optimization engine, the project includes a Selenium-based automation layer that plays the game directly on the NYT website. This layer:
-- Launches a headless browser, handles cookies and modals, and interacts with the on-screen keyboard.
-- Sends each model-generated guess to the game and reads back the resulting color pattern from the board.
-- Logs each game with both technical explanations (entropy, candidate reductions) and simple language explanations of why each guess was chosen. The logging format is intentionally split into a \"data scientist\" view and a \"grandma\" view: one focuses on bits of information, probability updates, and search space size, while the other explains in plain language which letters we learned about and why the next word makes sense. This makes it easy for my grandmother to follow the model's reasoning and has turned the logs into a shared artifact we can read together and discuss after each game.
-
-Overall, the project showcases how concepts from information theory, probabilistic reasoning, and algorithm design can be used to build an end‑to‑end, automated game-playing system with measurable performance.
-
-Limitations
-While the optimizer achieves strong performance with a 98.3% win rate, there are several limitations to consider. The scoring weights (40% entropy, 20% pattern matching, etc.) are manually tuned and may not be optimal for all game states. The current implementation uses a greedy approach without deep lookahead, which can struggle with words that require strategic multi-move planning. Some failure cases involve unusual letter combinations (like "uvula", "kazoo", "snafu") that don't follow common English letter frequency patterns, or ambiguous words that share similar patterns with many other candidates. The system also doesn't learn from past games or adapt its strategy based on historical performance. Additionally, entropy calculations can be computationally expensive in early game states with many remaining possibilities, though multiprocessing helps mitigate this.
-
-Next Steps
-Future improvements planned for this project include implementing dynamic weight tuning using machine learning techniques to automatically optimize scoring weights based on game outcomes (Some of which I'm learning this year at university with my Machine Learning course). A minimax algorithm with configurable depth would enable deeper lookahead for challenging words that require strategic planning. Adding a learning component that learns from historical games could improve word selection, potentially using neural networks or decision trees. Performance could be enhanced through GPU acceleration for parallelizing entropy calculations, and more sophisticated caching strategies that persist across games. Additional features could interactive visualizations showing entropy calculations and decision trees, and comparative analysis tools to test different optimization strategies. Research directions include deeper analysis of failure cases to identify common patterns, exploration of alternative optimal starting words, and development of predictive models that estimate solve probability based on word characteristics.`,
+The daily bot
+A Selenium bot plays the New York Times puzzle in Chrome every day and logs each game. Because the Times has added answers that are not in the original lists, the bot plays a second tree built on every word the Times accepts. On every real answer through October 2026 (1,920 games) it averages 3.4526 guesses with no losses.`,
   },
   {
     id: 2,

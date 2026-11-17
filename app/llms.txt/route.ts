@@ -49,7 +49,7 @@ export function GET() {
 
 ## About
 
-Isaac Velez is an MS in Artificial Intelligence student at Columbia University, focused on robotics and perception, currently based in New York, NY. He holds a BSc in Data Science & Business Analytics from the University of London and has interned at Opplane and Autsai. He works across Python, R, and machine learning. His portfolio spans personal ML research frameworks, university coursework projects, and applied AI products.
+Isaac Velez is an MS in Artificial Intelligence student at Columbia University, focused on robotics and perception, currently based in New York, NY. He holds a Double Bachelor's from Forward College and the University of London (BSc in Data Science & Business Analytics, and a Bachelor in Business Leadership), First-Class Honors, June 2026. His portfolio spans robotics and reinforcement learning, deep learning research, applied AI products, and university coursework projects.
 
 ## Projects
 
@@ -57,7 +57,8 @@ ${projectEntries}
 
 ## Technical profile
 
-- Languages: Python, R, TypeScript
+- Languages: Python, C++, R, SQL, TypeScript
+- Robotics / RL: MuJoCo, PPO (Stable-Baselines3), PyTorch, Raspberry Pi
 - ML / Stats: scikit-learn, XGBoost, LightGBM, CatBoost, tidymodels, ggplot2
 - Web: Next.js, React, Tailwind CSS
 - Tools: Optuna, SHAP, Pandas, NumPy, Selenium
