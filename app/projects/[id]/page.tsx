@@ -126,6 +126,72 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                   </div>
                 </AnimateIn>
               )}
+
+              {project.youtubePlaylist && (
+                <AnimateIn delay={0.12}>
+                  <h2 className="text-lg font-bold mb-3 text-slate-900 dark:text-slate-100">
+                    {project.galleryTitle ?? 'More Videos'}
+                  </h2>
+                  <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/videoseries?list=${project.youtubePlaylist}&rel=0`}
+                      title={`${project.title}: ${project.galleryTitle ?? 'videos'}`}
+                      className="absolute inset-0 w-full h-full"
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allowFullScreen
+                    />
+                  </div>
+                  <p className="mt-2 text-xs text-slate-400 dark:text-slate-500">
+                    A playlist: press play and the clips run one after the other.{' '}
+                    <a
+                      href={`https://www.youtube.com/playlist?list=${project.youtubePlaylist}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-indigo-600 dark:text-indigo-400 hover:underline"
+                    >
+                      Open on YouTube
+                    </a>
+                  </p>
+                </AnimateIn>
+              )}
+
+              {project.gallery && project.gallery.length > 0 && (
+                <AnimateIn delay={0.12}>
+                  <h2 className="text-lg font-bold mb-3 text-slate-900 dark:text-slate-100">
+                    {project.galleryTitle ?? 'More Videos'}
+                  </h2>
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    {project.gallery.map((clip) => (
+                      <figure
+                        key={clip.src}
+                        className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900"
+                      >
+                        {clip.src.endsWith('.gif') ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={clip.src} alt={clip.caption} loading="lazy" className="w-full h-auto" />
+                        ) : (
+                          <video
+                            src={clip.src}
+                            className="w-full h-auto"
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            controls
+                            preload="metadata"
+                            aria-label={clip.caption}
+                          />
+                        )}
+                        <figcaption className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                          {clip.caption}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </AnimateIn>
+              )}
             </div>
 
             {/* Sidebar — 1/3 */}

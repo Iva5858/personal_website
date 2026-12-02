@@ -13,6 +13,9 @@ export interface Project {
   githubUrl?: string; // GitHub repository URL
   details?: string; // Detailed information displayed in the Project Details section
   video?: string; // path under /public to a short clip (mp4/webm) or GIF shown at the top of the detail page
+  gallery?: { src: string; caption: string }[]; // extra clips (mp4/webm/GIF) shown in a grid below the details
+  galleryTitle?: string; // heading for the gallery / playlist section; defaults to "More Videos"
+  youtubePlaylist?: string; // YouTube playlist ID, embedded below the details; videos play one after the other
 }
 
 export const projects: Project[] = [
@@ -29,6 +32,8 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/Iva5858/juan_learns_to_walk',
     image: '/images/projects/project9/juan_cover.jpg',
     video: '/images/projects/project9/juan_walking.mp4',
+    galleryTitle: 'In Simulation',
+    youtubePlaylist: 'PLZOkFlBHlh6M', // "Juan Learns to Walk": sine gait, shoves, ice, slats, ramp, getup, dance, turn in place, speed changes
     details: `Juan is a bipedal robot I designed, built and taught to walk on my own, as my project for Columbia's Robotics Studio.
 
 The robot
