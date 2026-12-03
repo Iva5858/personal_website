@@ -348,7 +348,7 @@ Version 2: search the whole decision tree (October 2026)
 - The tree is built in about 7 seconds on an 18-core laptop, and the tests compare the search against brute force on small word sets.
 
 The daily bot
-A Selenium bot plays the New York Times puzzle in Chrome every day and logs each game. Because the Times has added answers that are not in the original lists, the bot plays a second tree built on every word the Times accepts. On every real answer through October 2026 (1,920 games) it averages 3.4526 guesses with no losses.`,
+A Selenium bot plays the New York Times puzzle in Chrome every day and logs each game. Because the Times has added answers that are not in the original lists, the bot plays a second tree built on every word the Times accepts. In a benchmark over every past NYT answer through October 2026 (1,920 answers), the bot's tree averages 3.4526 guesses with no losses.`,
   },
   {
     id: 2,
