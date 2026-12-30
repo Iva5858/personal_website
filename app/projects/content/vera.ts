@@ -3,14 +3,15 @@ import type { Project } from '../data';
 export const vera: Project = {
   id: 8,
   title: 'Vera',
+  shortTitle: 'Vera',
   description:
-    'AI Engineer Intern at Vera, a free AI-powered fact-checking service built by the NGO LaReponse.Tech. I co-built Vera\'s Instagram product (tagging, posting and messaging): tagging @askvera_org in a comment triggers a RAG pipeline over 500+ fact-checking sources that returns a cited reply in under 40 seconds.',
+    "I spent the summer of 2026 as an AI Engineer Intern at Vera, a free fact-checking service built by the NGO LaReponse.Tech. I co-built its Instagram product: tag @askvera_org in a comment, and it searches 500+ fact-checking sources and replies with a cited answer in under 40 seconds.",
   technologies: ['Python', 'RAG', 'LLMs', 'GCP Cloud Run', 'Instagram API', 'API Development'],
   category: 'AI / LLM Applications',
   topics: ['LLMs'],
-  image: '/images/projects/project8/vera_logo.png',
-  imageFit: 'contain',
-  tagline: 'Tag a dubious Instagram post, get a sourced fact-check back.',
+  image: '/images/projects/project8/cover.webp',
+  imageColor: '#ececec',
+  tagline: "My summer internship: tag Vera under a dubious Instagram post and it answers with sources.",
   highlights: [
     { value: '750K+', label: 'user interactions' },
     { value: '500+', label: 'fact-checking sources' },

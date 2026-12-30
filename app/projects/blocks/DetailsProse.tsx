@@ -13,7 +13,7 @@ export function DetailsProse({ text }: { text: string }) {
         const prose = lines.filter((l) => !l.startsWith('- '));
         return (
           <section key={heading}>
-            <h3 className="font-bold text-slate-900 dark:text-slate-100 mb-2">{heading}</h3>
+            <h3 className="font-medium text-slate-900 dark:text-slate-100 mb-2">{heading}</h3>
             {prose.map((l) => <p key={l} className="text-slate-600 dark:text-slate-400 leading-relaxed">{l}</p>)}
             {items.length > 0 && (
               <ul className="space-y-1.5 list-disc pl-5 marker:text-slate-400 text-slate-600 dark:text-slate-400 leading-relaxed">

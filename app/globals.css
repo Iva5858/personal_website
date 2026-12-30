@@ -1,161 +1,70 @@
 @import "tailwindcss";
 
-/* ─── Design tokens ──────────────────────────────────── */
+/* Light or dark follows the visitor's system. */
 :root {
-  --background: #fafafa;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-border: #e2e8f0;
-  --muted: #f8fafc;
-  --muted-foreground: #64748b;
-  --primary: #6366f1;
-  --accent: #06b6d4;
-  --border: #e2e8f0;
+  --background: #ffffff;
+  --foreground: #141414;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0f172a;
-    --foreground: #f1f5f9;
-    --card: #1e293b;
-    --card-border: #334155;
-    --muted: #1e293b;
-    --muted-foreground: #94a3b8;
-    --primary: #818cf8;
-    --accent: #22d3ee;
-    --border: #334155;
+    --background: #141414;
+    --foreground: #f2f2f0;
   }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-border: var(--card-border);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-primary: var(--primary);
-  --color-accent: var(--accent);
-  --color-border: var(--border);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-host);
+  --font-mono: var(--font-code);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+/* Tailwind's slate is blue. Here it is a plain gray, so the only strong colors are the projects' own. */
+@theme {
+  --color-slate-50: #f7f7f5;
+  --color-slate-100: #efefec;
+  --color-slate-200: #dfdfdb;
+  --color-slate-300: #c9c9c4;
+  --color-slate-400: #a3a39e;
+  --color-slate-500: #6b6b67;
+  --color-slate-600: #4d4d4a;
+  --color-slate-700: #3a3a38;
+  --color-slate-800: #2a2a29;
+  --color-slate-900: #1c1c1b;
+  --color-slate-950: #141414;
 }
 
-/* ─── Keyframes ──────────────────────────────────────── */
-
-/* Ambient orb drift */
-@keyframes orb-drift-1 {
-  0%, 100% { transform: translate(0px,  0px)  scale(1);    }
-  33%       { transform: translate(50px, -40px) scale(1.06); }
-  66%       { transform: translate(-25px, 30px) scale(0.94); }
-}
-@keyframes orb-drift-2 {
-  0%, 100% { transform: translate(0px,   0px)  scale(1);    }
-  33%       { transform: translate(-40px, 25px) scale(0.96); }
-  66%       { transform: translate(30px, -20px) scale(1.04); }
-}
-@keyframes orb-drift-3 {
-  0%, 100% { transform: translate(0px,  0px)  scale(1);    }
-  50%       { transform: translate(20px, -35px) scale(1.08); }
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-host), Arial, Helvetica, sans-serif;
+  }
+  h1, h2 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  main:focus { outline: none; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 }
 
-/* Spinning gradient ring */
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+@layer components {
+  .page { max-width: 80rem; margin-inline: auto; padding-inline: clamp(1rem, 3.5vw, 3rem); }
+  .title { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; }
+
+  .link, .links a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-slate-400);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    transition: text-decoration-color 0.2s;
+  }
+  .link:hover, .links a:hover { text-decoration-color: currentColor; }
 }
 
-/* Typewriter cursor blink */
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
-}
-
-/* Gentle bounce for scroll indicator */
-@keyframes bounce-y {
-  0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(7px); }
-}
-
-/* Gradient shift (animated gradient text) */
-@keyframes gradient-shift {
-  0%   { background-position: 0%   50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0%   50%; }
-}
-
-/* Simple fade-in + slide-up (CSS-only fallback) */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ─── Animation utilities ────────────────────────────── */
-.animate-fadeIn    { animation: fadeIn 0.6s ease-out both; }
-.animate-slideDown { animation: slideDown 0.3s ease-out; }
-
-.animate-spin-slow { animation: spin-slow 7s linear infinite; }
-.animate-blink     { animation: blink 1s step-end infinite; }
-.animate-bounce-y  { animation: bounce-y 1.4s ease-in-out infinite; }
-
-.orb-1 { animation: orb-drift-1 14s ease-in-out infinite; }
-.orb-2 { animation: orb-drift-2 18s ease-in-out infinite 3s; }
-.orb-3 { animation: orb-drift-3 22s ease-in-out infinite 7s; }
-
-.gradient-shift {
-  background-size: 200% 200%;
-  animation: gradient-shift 5s ease infinite;
-}
-
-/* ─── Dot-grid hero background ───────────────────────── */
-.dot-grid {
-  background-image: radial-gradient(
-    circle,
-    rgba(99, 102, 241, 0.13) 1px,
-    transparent 1px
-  );
-  background-size: 26px 26px;
-  -webkit-mask-image: radial-gradient(
-    ellipse 90% 80% at 50% 50%,
-    black 30%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 90% 80% at 50% 50%,
-    black 30%,
-    transparent 100%
-  );
-}
-
-/* ─── Global ─────────────────────────────────────────── */
-html { scroll-behavior: smooth; }
-
-::-webkit-scrollbar          { width: 8px; }
-::-webkit-scrollbar-track    { background: transparent; }
-::-webkit-scrollbar-thumb    { background: #64748b; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #475569; }
-
-/* ─── Reduced motion ─────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  .animate-fadeIn,
-  .animate-slideDown,
-  .animate-spin-slow,
-  .animate-blink,
-  .animate-bounce-y,
-  .orb-1, .orb-2, .orb-3,
-  .gradient-shift {
+  html { scroll-behavior: auto; }
+  * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

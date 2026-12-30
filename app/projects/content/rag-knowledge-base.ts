@@ -3,18 +3,19 @@ import type { Project } from '../data';
 export const ragKnowledgeBase: Project = {
   id: 13,
   title: 'Personal RAG Knowledge Base',
+  shortTitle: 'Personal knowledge base',
   description:
-    'A solo project: a Telegram bot, running on Fly.io in Docker, that turns the Instagram posts and Reels I save into a searchable archive. It transcribes Reels with Whisper, describes images with a vision LLM, extracts structured notes with gpt-4o-mini, stores them in ChromaDB for semantic search, and writes them to an Obsidian vault synced through Git.',
+    "I save a lot of Instagram posts and Reels and then never find them again. So I built a Telegram bot that turns them into an archive I can search by meaning. It transcribes Reels with Whisper, describes images with a vision LLM, writes structured notes with gpt-4o-mini, stores them in ChromaDB and adds them to my Obsidian vault.",
   technologies: ['Python', 'RAG', 'ChromaDB', 'OpenAI API', 'Whisper', 'Vision LLM', 'Telegram Bot', 'Docker', 'Fly.io', 'Obsidian', 'Git'],
   category: 'AI / LLM Applications',
   topics: ['LLMs'],
-  image: '/images/projects/project13/library.webp',
+  image: '/images/projects/project13/cover.webp',
+  imageColor: '#cfe1f7',
+  tagline: "I kept losing the Instagram posts I saved, so I built a bot that finds them.",
   timeframe: 'May 2026',
   interactive: true,
   githubUrl: 'https://github.com/Iva5858/rag-knowledge-base',
-  details: `I save a lot of Instagram posts and Reels and then never find them again. This bot turns them into an archive I can search by meaning.
-
-How it works
+  details: `How it works
 - I send an Instagram link to the Telegram bot, which runs around the clock on Fly.io in a Docker container.
 - Reels are transcribed with Whisper; images and carousels are described by a vision LLM.
 - gpt-4o-mini turns the caption and that description into a structured note: title, concept, key takeaway, content type and tags.

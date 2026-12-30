@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 /** Juan's measured speeds on the real robot (juan_learns_to_walk README, December 2026). */
 const PACES = [
   { name: 'Everyday walk', speed: 0.16, body: 'fill-slate-800 dark:fill-slate-600' },
-  { name: 'Speed policy, on average', speed: 0.32, body: 'fill-indigo-600' },
+  { name: 'Speed policy, on average', speed: 0.32, body: 'fill-sky-600' },
   { name: 'Fastest second, if held', speed: 0.45, body: 'fill-rose-600' },
 ];
 const TRACK_M = 2;

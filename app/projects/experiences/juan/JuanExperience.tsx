@@ -5,8 +5,8 @@ import { DetailsProse } from '../../blocks/DetailsProse';
 import { formatViews } from '@/lib/format';
 import { PaceTrack } from './PaceTrack';
 
-const container = 'max-w-5xl mx-auto px-4 sm:px-6 lg:px-8';
-const h2 = 'text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100';
+const container = 'page';
+const h2 = 'text-2xl sm:text-3xl font-medium text-slate-900 dark:text-slate-100';
 
 export function JuanExperience({ project }: { project: Project }) {
   const { youtube, youtubePlaylist, video, details, githubUrl } = project;
@@ -17,8 +17,8 @@ export function JuanExperience({ project }: { project: Project }) {
         <Link href="/projects" className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100">
           ← All projects
         </Link>
-        <h1 className="mt-6 text-4xl sm:text-6xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-          Juan, an open-source bipedal robot that learned to walk
+        <h1 className="mt-6 text-4xl sm:text-6xl font-medium tracking-tight text-slate-900 dark:text-slate-100">
+          This is Juan, a robot I built that learned to walk
         </h1>
         <p className="mt-5 mb-8 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">{project.description}</p>
 
@@ -29,11 +29,11 @@ export function JuanExperience({ project }: { project: Project }) {
               <p>
                 <strong className="text-2xl text-slate-900 dark:text-slate-100 tabular-nums">{formatViews(youtube.views)}</strong> views on YouTube
               </p>
-              <a href={`https://www.youtube.com/watch?v=${youtube.id}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+              <a href={`https://www.youtube.com/watch?v=${youtube.id}`} target="_blank" rel="noopener noreferrer" className="link">
                 Watch on YouTube
               </a>
               {githubUrl && (
-                <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="link">
                   Build your own from the GitHub files
                 </a>
               )}

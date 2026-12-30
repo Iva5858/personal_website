@@ -3,13 +3,15 @@ import type { Project } from '../data';
 export const knolling: Project = {
   id: 11,
   title: 'Robotic Knolling (Creative Machines Lab)',
+  shortTitle: 'Robotic knolling',
   description:
-    'My research project in Prof. Hod Lipson\'s Creative Machines Lab at Columbia: a robot that looks at a messy pile of LEGO bricks and tidies it. Nobody gives it sorting rules; it learns what "tidy" means from examples. It works in simulation so far, and a full paper is planned.',
+    "I'm doing this research in Prof. Hod Lipson's Creative Machines Lab at Columbia. The robot looks at a messy pile of LEGO bricks and tidies it. I don't give it sorting rules; it learns what \"tidy\" means from examples. It works in simulation so far, and a full paper is planned.",
   technologies: ['Python', 'PyTorch', 'Computer Vision', 'Robot Simulation'],
   category: 'Robotics Research',
   topics: ['Robotics', 'Machine learning', 'Research'],
-  image: '/images/projects/project11/cml_logo.png',
-  imageFit: 'contain',
+  image: '/images/projects/project11/cover.webp',
+  imageColor: '#efefec',
+  tagline: "I'm teaching a robot to tidy LEGO bricks by showing it examples.",
   timeframe: 'November 2026 - Present',
   current: true,
   interactive: false,

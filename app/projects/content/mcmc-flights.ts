@@ -3,11 +3,14 @@ import type { Project } from '../data';
 export const mcmcFlights: Project = {
   id: 3,
   title: 'Programming for Data Science Coursework: MCMC Algorithms & Flight Data Analysis (University of London)',
-  description: 'A comprehensive statistical computing project completed for ST2195 (Programming for Data Science) at the University of London, consisting of two parts: (1) implementation and analysis of the Metropolis-Hastings MCMC algorithm for simulating random numbers from a Laplace distribution, and (2) analysis of commercial flight data from the 2009 ASA Statistical Computing and Graphics Data Expo. The project demonstrates proficiency in both R and Python, covering topics from Bayesian statistics and convergence diagnostics to logistic regression modeling and large-scale data analysis.',
+  shortTitle: 'MCMC and flight data',
+  description:
+    "I did this for my Programming for Data Science course at the University of London, in both R and Python. In the first part I wrote a Metropolis-Hastings sampler that draws random numbers from a Laplace distribution. In the second I analyzed commercial flight records from the 2009 ASA Data Expo, including a logistic regression model.",
   technologies: ['Python', 'R', 'Pandas', 'NumPy', 'Matplotlib'],
   category: 'Statistical Computing & Data Analysis',
   topics: ['Statistics & algorithms'],
-  image: '/images/projects/project3/coursework_image.jpg',
+  image: '/images/projects/project3/cover.webp',
+  tagline: "I wrote a random sampler from scratch, then went through years of flight records.",
   timeframe: 'September 2024 - April 2025',
   interactive: true,
   externalLink: 'https://doi.org/10.7910/DVN/HG7NV7', // dataset source

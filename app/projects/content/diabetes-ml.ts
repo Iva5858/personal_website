@@ -3,12 +3,14 @@ import type { Project } from '../data';
 export const diabetesMl: Project = {
   id: 4,
   title: 'Machine Learning Analysis of Diabetes-Related Health Outcomes (University of London Coursework)',
-  description: 'A machine learning coursework project for ST3189 (Machine Learning) at the University of London, applying unsupervised learning, classification, and regression to the 2024 CDC Behavioral Risk Factor Surveillance System (BRFSS) - a telephone survey of 457,670 US adults. PCA and K-means clustering reveal interpretable health dimensions and identify a high-risk subgroup with 55% diabetic prevalence. Seven classifiers, trained under a 5.9:1 class imbalance, achieve AUC up to 0.815 for predicting diabetes status without clinical tests; an eighth, QDA on compressed inputs, finds 78.7% of cases, against 38-52% in a published benchmark, and gradient boosting predicts physical health burden among confirmed diabetics with R-squared = 0.45.',
+  shortTitle: 'Diabetes survey',
+  description:
+    "My family has a history of diabetes. So for my machine learning coursework at the University of London, I looked at how well you can find it without clinical tests, using the 2024 CDC phone survey (BRFSS) of 457,670 US adults. My best classifier reached an AUC of 0.815. A more cautious one, QDA on compressed inputs, found 78.7% of cases, against 38-52% in a published benchmark.",
   technologies: ['R', 'PCA', 'K-Means Clustering', 'Logistic Regression', 'Random Forest', 'Gradient Boosting', 'SVM', 'LDA and QDA', 'Lasso, Ridge, Elastic Net', 'Neural Network', 'ROSE', 'ggplot2', 'Statistical Analysis'],
   category: 'Machine Learning',
   topics: ['Machine learning', 'Statistics & algorithms'],
-  image: '/images/projects/project4/ML_coursework.jpg',
-  imageFit: 'contain',
+  image: '/images/projects/project4/cover.webp',
+  tagline: "My family has a history of diabetes, so I tried to predict it from a phone survey of 457,670 people.",
   timeframe: 'September 2025 - April 2026',
   interactive: true,
   externalLink: 'https://www.cdc.gov/brfss/annual_data/annual_data.htm',

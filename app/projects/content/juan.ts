@@ -3,9 +3,10 @@ import type { Project } from '../data';
 export const juan: Project = {
   id: 9,
   title: 'Juan: Sim-to-Real RL Walking for a Bipedal Robot',
+  shortTitle: 'Juan, my walking robot',
   description:
-    'A 43 cm, 8-servo bipedal robot that I designed, 3D-printed and taught to walk as a solo project in Columbia\'s Robotics Studio. It learned in MuJoCo with PPO and walked on the real robot on the first try; a later speed policy reached 0.45 m/s over its fastest second. The policy runs on the robot\'s Raspberry Pi 4, and the design, code and trained policies are open source.',
-  tagline: 'A robot that taught itself to walk, then did it for real on the first try.',
+    "Juan is a 43 cm robot with two legs and 8 servos. I designed him, 3D-printed him and taught him to walk on my own, for Columbia's Robotics Studio class. He learned in simulation (MuJoCo, with PPO) and walked for real on the first try; a later speed policy reached 0.45 m/s over its fastest second. The design, code and trained policies are open source, so you can build one too.",
+  tagline: "I built him, he learned to walk in simulation, and then he walked for real on the first try.",
   highlights: [
     { value: '~10B', label: 'simulated steps' },
     { value: '0.45 m/s', label: 'fastest second' },

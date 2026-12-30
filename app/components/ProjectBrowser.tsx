@@ -3,10 +3,10 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import type { Project, Topic } from '@/app/projects/data';
-import { ProjectsGrid } from './ProjectsGrid';
+import { ProjectTiles } from './ProjectTiles';
 
 const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const haystack = (p: Project) => plain([p.title, p.description, p.category, p.timeframe, ...p.topics, ...p.technologies, p.details ?? ''].join(' '));
+const haystack = (p: Project) => plain([p.title, p.shortTitle, p.tagline ?? '', p.description, p.category, p.timeframe, ...p.topics, ...p.technologies, p.details ?? ''].join(' '));
 
 /** Search box and topic buttons above the project grid. Every word typed has to appear somewhere in the project. */
 export function ProjectBrowser({ projects }: { projects: Project[] }) {
@@ -21,11 +21,11 @@ export function ProjectBrowser({ projects }: { projects: Project[] }) {
 
   const tab = (label: string, value: Topic | null) => (
     <button key={label} type="button" aria-pressed={topic === value} onClick={() => setTopic(value)}
-      className={`relative cursor-pointer py-3 text-sm whitespace-nowrap transition-colors ${topic === value
-        ? 'font-semibold text-slate-900 dark:text-slate-100'
+      className={`relative cursor-pointer py-3 whitespace-nowrap transition-colors ${topic === value
+        ? 'text-foreground'
         : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'}`}>
       {label}
-      {topic === value && <motion.span layoutId="topic-line" transition={{ type: 'spring', stiffness: 500, damping: 40 }} className="absolute inset-x-0 -bottom-px h-0.5 bg-slate-900 dark:bg-slate-100" />}
+      {topic === value && <motion.span layoutId="topic-line" transition={{ type: 'spring', stiffness: 500, damping: 40 }} className="absolute inset-x-0 -bottom-px h-px bg-foreground" />}
     </button>
   );
 
@@ -43,14 +43,14 @@ export function ProjectBrowser({ projects }: { projects: Project[] }) {
           <span className="sr-only">Search projects</span>
           <input id="project-search" type="text" enterKeyHint="search" value={query} autoComplete="off" spellCheck={false} placeholder="Search"
             onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') setQuery(''); }}
-            className="w-full bg-transparent py-3 text-base text-slate-900 outline-none placeholder:text-slate-500 dark:text-slate-100 dark:placeholder:text-slate-400 md:w-40 md:text-sm" />
+            className="w-full bg-transparent py-3 text-base text-slate-900 outline-none placeholder:text-slate-500 dark:text-slate-100 dark:placeholder:text-slate-400 md:w-40" />
           <button type="button" onClick={() => setQuery('')} aria-label="Clear the search" className={`cursor-pointer p-1.5 hover:text-slate-900 dark:hover:text-slate-100 ${query ? '' : 'invisible'}`}>
             <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
           </button>
         </label>
       </div>
       <p role="status" className="sr-only">{shown.length} of {projects.length} projects shown</p>
-      {shown.length > 0 ? <ProjectsGrid projects={shown} /> : (
+      {shown.length > 0 ? <ProjectTiles projects={shown} /> : (
         <p className="py-16 text-center text-slate-600 dark:text-slate-400">
           No projects match.{' '}
           <button type="button" onClick={clear} className="cursor-pointer font-semibold text-slate-900 underline underline-offset-4 dark:text-slate-100">Show all projects</button>

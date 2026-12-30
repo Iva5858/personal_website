@@ -140,13 +140,13 @@ export function ShareAReel() {
         <p role="status" className="sr-only">{done ? `Reply sent. ${finding.claim}: ${finding.verdict}. ${finding.evidence}` : stage}</p>
         {tick === null ? (
           <div className="flex h-full max-w-xl flex-col justify-center">
-            <h2 className="text-2xl font-bold">Watch the reel, then send it</h2>
+            <h2 className="text-2xl font-medium">Watch the reel, then send it</h2>
             <p className="mt-3 text-lg leading-relaxed text-white/85">The video is real. Some of what it says is not. NoCap had to work out which parts from the same things you can see: the picture, the words and the caption.</p>
           </div>
         ) : (
           <>
             <div className="flex flex-wrap items-baseline justify-between gap-x-6">
-              <h2 className="text-xl font-bold">{done ? 'Where each finding came from' : stage}</h2>
+              <h2 className="text-xl font-medium">{done ? 'Where each finding came from' : stage}</h2>
               <p className="tabular-nums text-white/75">Frame {shown + 1} of {FRAMES}, at {(((shown + 1) * EVERY) / FPS).toFixed(1)} s</p>
             </div>
             <div className="relative mt-3 aspect-video overflow-hidden rounded-lg bg-black" style={sheetStyle(shown)} role="img" aria-label={`Frame ${shown + 1} of the reel${boxes.length ? `, marked: ${boxes.map((b) => b.label).join(' and ')}` : ''}`}>

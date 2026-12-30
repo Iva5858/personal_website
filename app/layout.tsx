@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Host_Grotesk, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ConditionalLayout from "./components/ConditionalLayout";
 import { Analytics } from "@vercel/analytics/react";
@@ -7,13 +7,13 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { siteUrl } from "@/lib/site";
 import { personJsonLd } from "@/lib/person";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const host = Host_Grotesk({
+  variable: "--font-host",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const code = Geist_Mono({
+  variable: "--font-code",
   subsets: ["latin"],
 });
 
@@ -21,7 +21,7 @@ export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#020617" },
+    { media: "(prefers-color-scheme: dark)", color: "#141414" },
   ],
 };
 
@@ -91,7 +91,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${host.variable} ${code.variable} antialiased`}
       >
         <script
           type="application/ld+json"

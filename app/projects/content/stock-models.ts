@@ -3,12 +3,15 @@ import type { Project } from '../data';
 export const stockModels: Project = {
   id: 6,
   title: 'Equity Strategy Research Platform',
+  shortTitle: 'Strategy research platform',
   description:
-    'A Python platform for finding out whether a trading strategy works or just got lucky. I have backtested 215 strategy variants on it with trading costs, a one-day delay before each trade, and a test period kept aside. Almost none held up. One passed a test I had written down in advance, and I do not fully trust it yet.',
+    "I wanted to know whether a trading strategy works or just got lucky, so I built a Python platform to find out. I have backtested 215 strategy variants on it, with trading costs, a one-day delay before each trade and a test period kept aside. Almost none held up. One passed a test I had written down in advance, and I don't fully trust it yet.",
   technologies: ['Python', 'XGBoost', 'LightGBM', 'CatBoost', 'Optuna', 'scikit-learn', 'statsmodels', 'yfinance', 'FRED API', 'Pandas', 'NumPy'],
   category: 'Machine Learning',
   topics: ['Machine learning', 'Statistics & algorithms'],
-  image: '/images/projects/project6/stock_model.jpg',
+  image: '/images/projects/project6/cover.webp',
+  imageColor: '#ffd8bd',
+  tagline: "I tested 215 trading strategies to find out which ones were just lucky.",
   timeframe: 'May 2026 - Present',
   current: true,
   interactive: true,

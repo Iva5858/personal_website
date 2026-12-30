@@ -25,12 +25,13 @@ export type Topic = 'Robotics' | 'Machine learning' | 'Research' | 'LLMs' | 'Sta
 export interface Project {
   id: number;
   title: string;
+  shortTitle: string; // a few plain words, shown on the project tiles
   description: string;
   technologies: string[];
-  category: string; // label on the card
+  category: string;
   topics: Topic[]; // which filter buttons on /projects show it
   image?: string;
-  imageFit?: 'contain'; // for logos: show the whole image with padding instead of cropping
+  imageColor?: string; // show the whole image on this color instead of cropping it to fill the tile
   timeframe: string;
   current?: boolean; // true for the project currently being actively worked on
   interactive: boolean; // true for projects with interactive demos within the website
@@ -41,8 +42,8 @@ export interface Project {
   video?: string; // path under /public to a short clip (mp4/webm) or GIF shown at the top of the detail page
   gallery?: { src: string; caption: string }[]; // extra clips (mp4/webm/GIF) shown in a grid below the details
   galleryTitle?: string; // heading for the gallery / playlist section; defaults to "More Videos"
-  tagline?: string; // one-line hook, used by the home page's featured section
-  highlights?: { value: string; label: string }[]; // up to 3 headline numbers, each traceable to a source
+  tagline?: string; // one plain sentence, shown on the project tiles
+  highlights?: { value: string; label: string }[]; // up to 3 headline numbers, each traceable to a source; shown on the home page
   youtube?: YouTubeVideo; // the project's main video; the view count is refreshed by lib/youtube.ts
   youtubePlaylist?: string; // YouTube playlist ID, embedded below the details; videos play one after the other
 }

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { projects } from "./data";
 import { withLiveViews } from "@/lib/youtube";
-import { AnimateIn } from "@/app/components/AnimateIn";
 import { ProjectBrowser } from "@/app/components/ProjectBrowser";
 
 export const metadata: Metadata = {
@@ -22,52 +20,13 @@ export default async function Projects() {
   const projectsWithViews = await withLiveViews(projects);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950">
-
-      {/* ── Hero ─────────────────────────────────────────── */}
-      <section className="-mt-20 pt-20 relative pb-16 bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800/60">
-        <div className="absolute inset-0 dot-grid pointer-events-none" />
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 text-center">
-          <AnimateIn>
-            <span className="text-xs font-semibold uppercase tracking-widest text-indigo-500 dark:text-indigo-400 mb-3 block">
-              Portfolio
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-bold mb-5 text-slate-900 dark:text-slate-100">
-              My Projects
-            </h1>
-            <p className="text-lg text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">
-              Robotics, machine learning, and AI projects built across my studies, research and internships
-            </p>
-          </AnimateIn>
-        </div>
-      </section>
-
-      {/* ── Projects Grid ────────────────────────────────── */}
-      <section className="py-12 bg-white dark:bg-slate-950">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ProjectBrowser projects={projectsWithViews} />
-        </div>
-      </section>
-
-      {/* ── CTA ──────────────────────────────────────────── */}
-      <section className="py-20 bg-slate-50 dark:bg-slate-900/50">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <AnimateIn>
-            <h2 className="text-2xl sm:text-3xl font-bold mb-3 text-slate-900 dark:text-slate-100">
-              Interested in collaborating?
-            </h2>
-            <p className="text-slate-500 dark:text-slate-400 mb-8 leading-relaxed">
-              I&apos;m always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-7 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-semibold transition-colors duration-200 shadow-lg shadow-indigo-500/20 cursor-pointer"
-            >
-              Get In Touch
-            </Link>
-          </AnimateIn>
-        </div>
-      </section>
+    <div className="page pb-24">
+      <h1 className="title pt-12 sm:pt-20">My projects</h1>
+      <p className="mb-10 mt-5 max-w-2xl text-lg leading-normal text-slate-600 dark:text-slate-300">
+        Some of these are research, some came out of classes, and one started as a game with my grandmother. Most have
+        something you can try, so pick whichever one looks interesting.
+      </p>
+      <ProjectBrowser projects={projectsWithViews} />
     </div>
   );
 }

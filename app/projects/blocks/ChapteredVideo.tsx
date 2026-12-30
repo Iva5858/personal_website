@@ -17,11 +17,11 @@ export function ChapteredVideo({ video, poster }: { video: YouTubeVideo; poster:
           <button
             type="button"
             onClick={() => setStart(0)}
-            className="group absolute inset-0 cursor-pointer focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-amber-400"
+            className="group absolute inset-0 cursor-pointer focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-white"
             aria-label={`Play video: ${video.title}`}
           >
             <Image src={poster} alt="" fill priority sizes="(min-width: 1024px) 800px, 100vw" className="object-cover" />
-            <span className="absolute bottom-4 right-4 flex items-center gap-2 rounded-lg bg-amber-400 px-4 py-2.5 text-sm font-bold text-slate-950 group-hover:bg-amber-300 transition-colors">
+            <span className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-medium text-slate-950 group-hover:bg-slate-200 transition-colors">
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M5 3.5v13l11-6.5z" />
               </svg>

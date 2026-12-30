@@ -3,13 +3,14 @@ import type { Project } from '../data';
 export const nocap: Project = {
   id: 5,
   title: 'Project NoCap: AI-Powered Fact-Checking for Instagram',
+  shortTitle: 'Project NoCap',
   description:
-    'An AI-powered fact-checking assistant for Instagram, which I built as technical co-founder, that helped users quickly assess the credibility of posts and reels. By forwarding content to the @project_nocap account, users received an automated analysis that highlighted potential misinformation, bias, and links to more reliable sources. The project has ended; it led to my role at Vera, whose head invited me to build Vera\'s Instagram product.',
+    "I was the technical co-founder of NoCap, an AI fact-checker for Instagram. You forwarded a post or reel to @project_nocap and got back an analysis of possible misinformation and bias, with links to more reliable sources. The project has ended, but it led to my internship at Vera: the head of Vera invited me to build its Instagram product.",
   technologies: ['Python', 'LLMs', 'Multi-Agent Systems', 'CrewAI', 'Prompt Engineering', 'API Development'],
   category: 'LLMs & Prompt Engineering',
   topics: ['LLMs'],
-  image: '/images/projects/project5/nocap_logo.png',
-  imageFit: 'contain',
+  image: '/images/projects/project5/cover.webp',
+  tagline: "I co-founded this one. You sent it a reel and got a fact-check back.",
   timeframe: 'September 2024 - June 2025',
   interactive: true,
   externalLink: 'https://projectnocap.org', // public landing page

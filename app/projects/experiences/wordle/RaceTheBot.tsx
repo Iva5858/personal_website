@@ -17,7 +17,7 @@ type Mine = { guess: string; pattern: string };
 function Board({ name, children }: { name: string; children: React.ReactNode }) {
   return (
     <div className="w-full max-w-60">
-      <h3 className="mb-2 font-bold text-slate-900 dark:text-slate-100">{name}</h3>
+      <h3 className="mb-2 font-medium text-slate-900 dark:text-slate-100">{name}</h3>
       <div className="space-y-1">{children}</div>
     </div>
   );

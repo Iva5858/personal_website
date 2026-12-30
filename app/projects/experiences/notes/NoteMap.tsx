@@ -57,7 +57,7 @@ export function NoteMap() {
         </ul>
       </div>
       <div>
-        <h2 className="mb-3 font-bold">Ask the archive</h2>
+        <h2 className="mb-3 font-medium">Ask the archive</h2>
         <ul className="space-y-2">
           {view.questions.map((q, i) => (
             <li key={q.text}>
@@ -68,7 +68,7 @@ export function NoteMap() {
         </ul>
         {shown.length > 0 && (
           <div className="mt-6" aria-live="polite">
-            <h3 className="mb-2 font-bold">{question ? 'Closest notes' : 'This note'}</h3>
+            <h3 className="mb-2 font-medium">{question ? 'Closest notes' : 'This note'}</h3>
             <ol className="space-y-3">
               {shown.map((i) => (
                 <li key={i} className="border-l-4 pl-3" style={{ borderColor: INK[data.notes[i].topic] }}>

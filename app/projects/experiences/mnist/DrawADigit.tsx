@@ -221,7 +221,7 @@ export function DrawADigit() {
 
       <div className="lg:col-span-2 border-t border-white/20 pt-8 grid lg:grid-cols-[19rem_1fr] gap-x-12 gap-y-5 items-center">
         <div>
-          <h2 className="text-2xl font-bold">Rewind its training</h2>
+          <h2 className="text-2xl font-medium">Rewind its training</h2>
           <p className="mt-1 text-neutral-300">Same drawing, younger network.</p>
         </div>
         <div>

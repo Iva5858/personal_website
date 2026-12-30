@@ -3,12 +3,15 @@ import type { Project } from '../data';
 export const mnist: Project = {
   id: 2,
   title: 'Handwritten Digit Recognition with Neural Networks',
-  description: 'A neural network that reads handwritten digits, written from scratch with NumPy: the forward pass, backpropagation and gradient descent are all plain matrix operations, with no deep learning framework. I built it when I knew only the basics of machine learning, to understand what actually happens inside a network.',
+  shortTitle: 'Handwritten digits',
+  description:
+    "I wrote this neural network from scratch with NumPy when I knew only the basics of machine learning. I wanted to understand what actually happens inside one, so there is no deep learning framework: the forward pass, backpropagation and gradient descent are all plain matrix operations.",
   technologies: ['Python', 'NumPy', 'Matplotlib', 'Tkinter', 'PIL (Pillow)', 'Poetry'],
   category: 'Machine Learning',
   topics: ['Machine learning'],
-  image: '/images/projects/project2/mnist_digits.png',
-  tagline: 'Draw a digit and watch a from-scratch neural network read it.',
+  image: '/images/projects/project2/cover.webp',
+  imageColor: '#0a0a0a',
+  tagline: "I wrote a neural network from scratch to understand how they work. Draw a digit and it will read it.",
   highlights: [
     { value: '93%', label: 'of new digits read correctly' },
     { value: '32,430', label: 'parameters' },

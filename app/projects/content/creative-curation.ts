@@ -3,13 +3,15 @@ import type { Project } from '../data';
 export const creativeCuration: Project = {
   id: 7,
   title: 'Creativity with AI: Generating Ideas and Choosing Them (research)',
+  shortTitle: 'Creativity with AI',
   description:
-    'Research assistant and co-author on a study of creative work with AI. Where do original ideas come from when people brainstorm with an AI, and can an AI help them choose the best ones? I built the pipeline that generated the study\'s hosted-API LLM judge ratings. The full paper is coming.',
+    "I'm a research assistant and co-author on this study. We ask where original ideas come from when people brainstorm with an AI, and whether an AI can help them choose the best ones. I built the pipeline that generated the study's hosted-API LLM judge ratings. The full paper is coming.",
   technologies: ['Python', 'LLM APIs', 'Open-Source LLMs', 'LLM-as-Judge Evaluation', 'Spearman Correlation', 'Statistical Analysis'],
   category: 'Research',
   topics: ['LLMs', 'Research'],
-  image: '/images/projects/project7/Forward_College_logo.png',
-  imageFit: 'contain',
+  image: '/images/projects/project7/cover.webp',
+  imageColor: '#bfe6ea',
+  tagline: "I'm part of a study on where original ideas come from when people brainstorm with an AI.",
   timeframe: 'June 2026 - Present',
   current: true,
   interactive: true,

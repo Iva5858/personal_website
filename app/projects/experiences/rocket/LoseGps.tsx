@@ -10,6 +10,7 @@ function draw(canvas: HTMLCanvasElement, f: Flight) {
   const g = canvas.getContext('2d');
   if (!g) return;
   const dpr = Math.min(2, devicePixelRatio || 1), W = canvas.clientWidth, H = canvas.clientHeight;
+  if (W < 80 || H < 80) return; // not laid out yet
   if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, W, H);

@@ -24,7 +24,7 @@ export function PaperStrip() {
 
   return (
     <div className="mb-12 max-w-3xl">
-      <h3 className="mb-2 font-bold text-slate-900 dark:text-slate-100">Trading with pretend money</h3>
+      <h3 className="mb-2 font-medium text-slate-900 dark:text-slate-100">Trading with pretend money</h3>
       <p className="mb-5 leading-relaxed text-slate-600 dark:text-slate-400">
         The strategies worth watching now trade on live prices with no real money. Returns from {day(paper.dates[0])} to {day(last)}, {paper.dates.length} market closes.{' '}
         {paper.dates.length < 60 && 'That is far too short to mean anything; it is here so the record is public from the start.'}

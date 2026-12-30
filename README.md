@@ -10,7 +10,7 @@ It showcases my background as an MS in AI (Robotics & Perception) student at Col
 | Route | Description |
 |---|---|
 | `/` | Hero, about preview, featured projects |
-| `/projects` | Project grid with filter cards |
+| `/projects` | Project grid with topic filters and search |
 | `/projects/[id]` | Individual project detail pages |
 | `/resume` | Inline PDF résumé viewer, download link, "last updated" date |
 | `/contact` | Contact form (Web3Forms) plus email and social links |
@@ -69,14 +69,13 @@ app/
 │   │   └── not-found.tsx
 │   └── 1/demo, 2/demo          # Redirects from the old demo addresses
 └── components/
-    ├── AnimateIn.tsx
     ├── ConditionalLayout.tsx
-    ├── CursorGlow.tsx
     ├── Footer.tsx
+    ├── HomePage.tsx
+    ├── LabClip.tsx              # The robot clip on the home page
     ├── Navigation.tsx
-    ├── ParticleField.tsx
-    ├── ProjectsGrid.tsx         # Project cards with 3D tilt effect
-    └── ScrambleText.tsx
+    ├── ProjectBrowser.tsx       # Topic filters and search
+    └── ProjectTiles.tsx         # Project tiles, on the home page and /projects
 
 scripts/
 ├── export-mnist.py             # Retrains the digit network and writes public/data/mnist
@@ -103,7 +102,7 @@ scripts/
    YOUTUBE_API_KEY=your_key_here                 # optional: live view counts; without it the stored counts are shown
    ```
 
-   `NEXT_PUBLIC_BUILD_DATE` doesn't need to be set manually — `scripts/set-build-date.mjs` writes it into `.env.local` automatically before every `dev` and `build` run (via the `predev`/`prebuild` npm hooks), merging with whatever else is already in that file. It powers the "last updated" text in the footer, hero, and résumé page, so it stays current on every deploy without manual edits.
+   `NEXT_PUBLIC_BUILD_DATE` doesn't need to be set manually — `scripts/set-build-date.mjs` writes it into `.env.local` automatically before every `dev` and `build` run (via the `predev`/`prebuild` npm hooks), merging with whatever else is already in that file. It powers the "last updated" text in the footer and résumé page, so it stays current on every deploy without manual edits.
 
 3. **Add your résumé**
 
@@ -129,20 +128,22 @@ import type { Project } from '../data';
 export const myProject: Project = {
   id: 14,                            // unique, used for routing (/projects/14)
   title: 'My Project',
-  description: 'Short description shown on the card.',
+  shortTitle: 'My project',          // a few plain words, shown on the tile
+  tagline: 'One plain sentence, shown on the tile.',
+  description: 'Short description shown on the project page.',
   technologies: ['Python', 'NumPy'],
-  category: 'Machine Learning',      // label on the card
+  category: 'Machine Learning',
   topics: ['Machine learning'],      // filter buttons on /projects that show it
-  image: '/images/projects/project14/cover.jpg',  // keep the folder number in sync with id
+  image: '/images/projects/project14/cover.webp',  // keep the folder number in sync with id
   timeframe: 'January 2027 - Present',
-  current: true,                     // optional — shows pulsing "Active" badge
+  current: true,                     // optional: still being worked on
   interactive: false,
   githubUrl: 'https://github.com/...',
   details: `Extended write-up shown on the detail page.`,
 };
 ```
 
-`image` is optional — omit it and the card falls back to a gradient placeholder with the project's initial. If the image is a logo rather than a photo, set `imageFit: 'contain'` so it isn't cropped.
+Use a picture of the project itself for `image`, such as a capture of its visualization, about 1400 px wide. It is cropped to fill the tile. To show all of it, set `imageColor` to its background color.
 
 To give the project its own page, add a component in `app/projects/experiences/<name>/` and register it in `experiences/index.ts`. To feature it on the home page, add its id to `featuredProjectIds`.
 

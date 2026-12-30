@@ -3,13 +3,15 @@ import type { Project } from '../data';
 export const privateImputation: Project = {
   id: 10,
   title: 'Privacy-Preserving Data Imputation (Confidential)',
+  shortTitle: 'Private data imputation',
   description:
-    'A team project for Deep Learning for OR & FE at Columbia, advised by Prof. Ali Hirsa, with the European Investment Bank and the European Central Bank. The goal is deep-learning imputation whose synthetic data trains models with little accuracy loss while meeting EU and global data-protection rules. My part: re-implementing DP-TabSyn with three differentially private training variants.',
+    "This project is confidential, so I can only show you the idea behind it. I'm in a team of 4 at Columbia, advised by Prof. Ali Hirsa, working with the European Investment Bank and the European Central Bank. We want deep learning to fill in missing data, so that the synthetic data still trains good models and follows EU and global data-protection rules. My part was re-implementing DP-TabSyn, a model that generates tables of data, with three ways of training it privately.",
   technologies: ['Python', 'PyTorch', 'Diffusion Models', 'Transformer VAE', 'Differential Privacy', 'DP-SGD', 'Opacus', 'FastDP'],
   category: 'Deep Learning',
   topics: ['Machine learning', 'Research'],
-  image: '/images/projects/project10/columbia_logo.webp',
-  imageFit: 'contain',
+  image: '/images/projects/project10/cover.webp',
+  imageColor: '#141414',
+  tagline: "How do you fill gaps in sensitive data without exposing anyone? My team is working on it with the EIB and the ECB.",
   timeframe: 'August 2026 - Present',
   current: true,
   interactive: true,

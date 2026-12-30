@@ -3,7 +3,7 @@ import type { Project } from '../../data';
 import { DetailsProse } from '../../blocks/DetailsProse';
 import { DrawADigit } from './DrawADigit';
 
-const container = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
+const container = 'page';
 
 export function MnistExperience({ project }: { project: Project }) {
   return (
@@ -11,7 +11,7 @@ export function MnistExperience({ project }: { project: Project }) {
       <div className="-mt-20 pt-20 bg-[#0a0a0a] text-white">
         <header className={`${container} pt-8 pb-8`}>
           <Link href="/projects" className="text-sm text-neutral-300 hover:text-white">← All projects</Link>
-          <h1 className="mt-5 text-3xl sm:text-5xl font-bold tracking-tight">Draw a digit. See what each neuron sees.</h1>
+          <h1 className="mt-5 text-3xl sm:text-5xl font-medium tracking-tight">Draw a digit. See what each neuron sees.</h1>
           <p className="mt-3 max-w-2xl text-lg leading-relaxed text-neutral-300">
             I built this neural network with nothing but matrix math. It is running in your browser, and every light and line below is a real value inside it.
           </p>
@@ -22,11 +22,11 @@ export function MnistExperience({ project }: { project: Project }) {
       </div>
 
       <section className={`${container} py-16`}>
-        <h2 className="mb-4 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">Building it from scratch</h2>
+        <h2 className="mb-4 text-2xl sm:text-3xl font-medium text-slate-900 dark:text-slate-100">Why I built it from scratch</h2>
         <p className="mb-10 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">{project.description}</p>
         {project.details && <div className="max-w-3xl"><DetailsProse text={project.details} /></div>}
         {project.githubUrl && (
-          <p className="mt-10 font-semibold text-indigo-600 dark:text-indigo-400">
+          <p className="mt-10 links">
             <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">Read the training code</a>
           </p>
         )}

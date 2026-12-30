@@ -3,12 +3,14 @@ import type { Project } from '../data';
 export const wordle: Project = {
   id: 1,
   title: 'Provably Optimal Wordle Solver',
-  description: 'A Wordle solver ranked #1 (tied) of 942 entries on the Wordle bot leaderboard, and a bot that plays the New York Times daily puzzle with it. It has had two versions. Version 1 picked the guess with the highest expected information gain and solved about 98% of games, but was not provably optimal. Version 2 runs a branch-and-bound search over the whole decision tree: it solves the 2,315 original answers in 7,920 guesses (3.4212 on average), the proven minimum. I originally built it to compete playfully with my grandmother, a retired English professor and lifelong word-game enthusiast.',
+  shortTitle: 'My Wordle solver',
+  description:
+    "I originally built this to compete playfully with my grandmother, a retired English professor and lifelong word-game enthusiast. It is now ranked #1 (tied) of 942 entries on the Wordle bot leaderboard, and I have a bot that plays the New York Times daily puzzle with it. My first version picked the guess with the highest expected information gain and solved about 98% of games. The second one searches the whole decision tree: it solves the 2,315 original answers in 7,920 guesses (3.4212 on average), the proven minimum.",
   technologies: ['Python', 'NumPy', 'Branch and Bound', 'Dynamic Programming', 'Information Theory', 'Selenium', 'Optimization'],
   category: 'Algorithms & Optimization',
   topics: ['Statistics & algorithms'],
-  image: '/images/projects/project1/wordle_image.jpg',
-  tagline: 'The #1 ranked Wordle bot, with a strategy proven impossible to beat.',
+  image: '/images/projects/project1/cover.webp',
+  tagline: "I built it to compete with my grandmother. Now it's tied for first of 942 Wordle bots.",
   highlights: [
     { value: '3.42', label: 'average guesses' },
     { value: '5', label: 'guesses at worst' },
