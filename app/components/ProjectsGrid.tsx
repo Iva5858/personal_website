@@ -4,6 +4,7 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import type { Project } from '@/app/projects/data';
+import { formatViews } from '@/lib/format';
 
 /* ─── Per-card 3-D tilt wrapper ──────────────────────── */
 function TiltCard({ children, className }: { children: React.ReactNode; className?: string }) {
@@ -89,15 +90,20 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
         >
           <TiltCard className="group h-full bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/50 hover:shadow-2xl hover:shadow-indigo-500/10 dark:hover:shadow-indigo-500/8 transition-[border-color,box-shadow] duration-300 flex flex-col cursor-pointer">
 
-            {/* Image */}
-            <div className="relative h-44 overflow-hidden bg-slate-100 dark:bg-slate-800">
+            {/* Image: opens the project. Keyboard and screen reader users get the title link instead. */}
+            <Link
+              href={`/projects/${project.id}`}
+              tabIndex={-1}
+              aria-hidden="true"
+              className="block relative h-44 shrink-0 overflow-hidden bg-slate-100 dark:bg-slate-800"
+            >
               {project.image ? (
                 <Image
                   src={project.image}
                   alt={project.title}
                   fill
                   className={`transition-transform duration-500 group-hover:scale-105 ${
-                    [4, 5, 7, 8, 10, 11].includes(project.id) ? 'object-contain p-4' : 'object-cover'
+                    project.imageFit === 'contain' ? 'object-contain p-4' : 'object-cover'
                   }`}
                   sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                 />
@@ -110,20 +116,21 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
               )}
               <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
+              {project.youtube && (
+                <span className="absolute bottom-3 left-3 z-10 px-2.5 py-1 bg-black/70 text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 leading-none">
+                  <svg className="w-3 h-3 text-red-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M5 3.5v13l11-6.5z" />
+                  </svg>
+                  {formatViews(project.youtube.views)} views
+                </span>
+              )}
+
               <div className="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
                 <span className="px-2.5 py-1 bg-black/50 backdrop-blur-sm text-white text-xs font-semibold rounded-lg leading-none">
                   {project.category}
                 </span>
-                {project.interactive && (
-                  <span className="px-2.5 py-1 bg-emerald-500/90 backdrop-blur-sm text-white text-xs font-semibold rounded-lg flex items-center gap-1 leading-none">
-                    <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" />
-                    </svg>
-                    Live
-                  </span>
-                )}
               </div>
-            </div>
+            </Link>
 
             {/* Content */}
             <div className="p-5 flex flex-col grow" style={{ transform: 'translateZ(20px)' }}>
@@ -140,11 +147,13 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
                 )}
               </div>
               <h3 className="text-sm font-bold mb-2 text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug">
-                {project.title}
+                <Link href={`/projects/${project.id}`} className="block hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200">
+                  {project.title}
+                </Link>
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 line-clamp-3 leading-relaxed grow">
-                {project.description}
-              </p>
+              <div className="mb-4 grow">
+                <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-3 leading-relaxed">{project.description}</p>
+              </div>
 
               <div className="flex flex-wrap gap-1.5 mb-4">
                 {project.technologies.slice(0, 3).map((tech) => (

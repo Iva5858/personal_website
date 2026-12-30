@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectById, projects } from "../data";
 import { AnimateIn } from "@/app/components/AnimateIn";
+import { experiences } from "../experiences";
+import { withLiveViews } from "@/lib/youtube";
 
 interface ProjectDetailPageProps {
   params: Promise<{ id: string }>;
@@ -41,6 +43,13 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
   const { id } = await params;
   const project = getProjectById(parseInt(id, 10));
   if (!project) notFound();
+
+  // Projects with their own page design; the layout below is the fallback.
+  const Experience = experiences[project.id];
+  if (Experience) {
+    const [liveProject] = await withLiveViews([project]);
+    return <Experience project={liveProject} />;
+  }
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
@@ -83,7 +92,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
       </section>
 
       {/* ── Content ──────────────────────────────────────── */}
-      <section className="py-16 bg-white dark:bg-slate-950">
+      <section className="py-16 bg-white dark:bg-slate-950 overflow-x-clip">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-10">
 

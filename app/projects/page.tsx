@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "./data";
+import { withLiveViews } from "@/lib/youtube";
 import { AnimateIn } from "@/app/components/AnimateIn";
-import { ProjectsGrid } from "@/app/components/ProjectsGrid";
+import { ProjectBrowser } from "@/app/components/ProjectBrowser";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -17,7 +18,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Projects() {
+export default async function Projects() {
+  const projectsWithViews = await withLiveViews(projects);
+
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
 
@@ -40,9 +43,9 @@ export default function Projects() {
       </section>
 
       {/* ── Projects Grid ────────────────────────────────── */}
-      <section className="py-20 bg-white dark:bg-slate-950">
+      <section className="py-12 bg-white dark:bg-slate-950">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ProjectsGrid projects={projects} />
+          <ProjectBrowser projects={projectsWithViews} />
         </div>
       </section>
 

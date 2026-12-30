@@ -3,7 +3,9 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 const ENV_FILE = ".env.local";
 const KEY = "NEXT_PUBLIC_BUILD_DATE";
 
+// Always New York time: Vercel builds in UTC, which would show tomorrow's date for builds made on a New York evening.
 const buildDate = new Date().toLocaleDateString("en-US", {
+  timeZone: "America/New_York",
   month: "long",
   day: "numeric",
   year: "numeric",

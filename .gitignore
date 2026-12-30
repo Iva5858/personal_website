@@ -41,3 +41,6 @@ yarn-error.log*
 next-env.d.ts
 
 .claude
+
+# unpublished lab work: remove this line only once the Creative Machines Lab agrees to publish the recordings
+/public/data/knolling/

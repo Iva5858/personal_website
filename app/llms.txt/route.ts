@@ -24,6 +24,7 @@ export function GET() {
         `### ${p.title}`,
         `- URL: ${baseUrl}/projects/${p.id}`,
         link ? `- ${link}` : null,
+        p.youtube ? `- Video: [${p.youtube.title}](https://www.youtube.com/watch?v=${p.youtube.id})` : null,
         `- Category: ${p.category}`,
         `- Timeframe: ${p.timeframe}`,
         `- ${status}`,
